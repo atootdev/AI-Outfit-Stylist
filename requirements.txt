@@ -1,2 +1,8 @@
 flask
 requests
+pillow
+openai
+streamlit
+gunicorn
+uvicorn[standard]
+Werkzeug

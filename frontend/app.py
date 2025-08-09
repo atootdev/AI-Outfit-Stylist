@@ -1,12 +1,15 @@
-import os
+import io
+import base64
 import requests
 import streamlit as st
 from PIL import Image
 
 st.subheader("AI Outfit Generator")
 
-url_dev = os.environ.get('DEV_URL')
-url_prod = os.environ.get('PROD_URL')
+#url_dev = os.environ.get('DEV_URL')
+#url_prod = os.environ.get('PROD_URL')
+
+url_dev = "http://127.0.0.1:5000/"
 
 # Input fields for user information
 age = st.number_input("Input your age")
@@ -45,11 +48,12 @@ user_data = {
 if st.button("Generate Outfits", type='primary'):
   response = requests.post(url_dev + "v1/outfit", json=user_data)
   if response.status_code == 200:
-    result = response.json()
-    images = result['images']
-    items = result['items']
-    for idx, image_array in enumerate(images):
-      image = Image.open(image)
-      st.image(image, caption=f"Outfit {idx}")
+    images_info = response.json()
+    #images = result['images']
+    #items = result['items']
+    for img_info in images_info:
+            img_bytes = base64.b64decode(img_info["data"])
+            img = Image.open(io.BytesIO(img_bytes))
+            st.image(img, caption="Outfit", use_column_width=True)
   else:
     st.error("Error")
