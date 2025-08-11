@@ -1,4 +1,5 @@
 flask
+beautifulsoup4
 requests
 pillow
 openai
@@ -6,3 +7,5 @@ streamlit
 gunicorn
 uvicorn[standard]
 Werkzeug
+torch
+faiss-cpu

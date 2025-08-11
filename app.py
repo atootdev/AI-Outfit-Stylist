@@ -1,12 +1,12 @@
 from flask import Flask, request, jsonify
+import pandas as pd
 from test_model import get_image_response, get_text_response
 
 app = Flask(__name__)
 
 model = "model"
 
-clothing_catalog = "clothing"
-
+clothing_catalog = pd.read_csv("clothing_catalog.csv")
 
 @app.route("/")
 def home():
